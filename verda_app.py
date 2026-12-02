@@ -32,6 +32,7 @@ import generate_data
 import verda_theme as th
 from verda_diagrams import FaultTreeDiagram, BayesDiagram, FTA_SHORT, BN_SHORT
 
+APP_VERSION = "1.3.0"
 APP_TITLE = "HURRA – Human-centric Understanding of Risk and Resilience in Action"
 DEVELOPER = "József Szeles"
 AFFILIATION = "Department of System Engineering, University of Pannonia"
@@ -505,13 +506,13 @@ class App(tk.Tk):
     def __init__(self):
         th.enable_dpi_awareness()
         super().__init__()
-        self.title(APP_TITLE)
+        self.title(f"{APP_TITLE} {APP_VERSION}")
         self.geometry("1500x920")   # size when not maximised (scaled below)
         self.minsize(1000, 600)
         th.apply(self)
         global PAD
         PAD = th.px(12)
-        bar = th.header(self, APP_TITLE, "", f"Developer: {DEVELOPER}\n{AFFILIATION}\n{SUPERVISION}\n{FUNDING}")
+        bar = th.header(self, APP_TITLE, "", f"Version {APP_VERSION} · Developer: {DEVELOPER}\n{AFFILIATION}\n{SUPERVISION}\n{FUNDING}")
         bar.pack(fill="x")
         self.subtitle = bar.subtitle
         self.bind_all("<Control-O>", lambda _e: self.open_model())    # Ctrl+Shift+O, instructors only
@@ -547,7 +548,7 @@ class App(tk.Tk):
         self.fta.calculate()
         self.bayes.calculate()
         self.subtitle.config(text=f"Model: {vm.MODEL_NAME}")
-        self.title(f"{APP_TITLE} - {vm.MODEL_NAME}")
+        self.title(f"{APP_TITLE} {APP_VERSION} - {vm.MODEL_NAME}")
 
     def model_dir(self):
         """Folder offered in the Open / Save dialogs."""
