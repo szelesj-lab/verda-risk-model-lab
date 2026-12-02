@@ -37,6 +37,7 @@ DEVELOPER = "József Szeles"
 AFFILIATION = "Department of System Engineering, University of Pannonia"
 SUPERVISION = ("Supervision: Bart Gladysz (Warsaw University of Technology) · ENGAGE 5.0 Erasmus+ project,\n"
                "grant no. 2025-1-IT02-KA220-HED-000353612 · www.engage5-0.com")
+FUNDING = "The research was supported by Visegrad Fellowship No. 62610265."
 PAD = 12
 
 
@@ -510,7 +511,7 @@ class App(tk.Tk):
         th.apply(self)
         global PAD
         PAD = th.px(12)
-        bar = th.header(self, APP_TITLE, "", f"Developer: {DEVELOPER}\n{AFFILIATION}\n{SUPERVISION}")
+        bar = th.header(self, APP_TITLE, "", f"Developer: {DEVELOPER}\n{AFFILIATION}\n{SUPERVISION}\n{FUNDING}")
         bar.pack(fill="x")
         self.subtitle = bar.subtitle
         self.bind_all("<Control-O>", lambda _e: self.open_model())    # Ctrl+Shift+O, instructors only

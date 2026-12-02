@@ -1,10 +1,12 @@
 # HURRA – Human-centric Understanding of Risk and Resilience in Action
 
-*(formerly: VERDA Risk Model Teaching Lab)*
+*(prototype: VERDA Risk Model Teaching Lab)*
 
 **Developer:** József Szeles, Department of System Engineering, University of Pannonia
 
 **Supervision:** Bart Gladysz (Warsaw University of Technology), within the framework of the ENGAGE 5.0 Erasmus+ project (Enhancing Human-Centric Engineering Skills in Learning Factories for Industry 5.0), funded under grant no. 2025-1-IT02-KA220-HED-000353612. https://www.engage5-0.com
+
+The research was supported by Visegrad Fellowship No. 62610265.
 
 Teaching software for the course *Risk and Resilience Modelling of Socio-Technical
 Manufacturing Systems*. Students work with a ready model of the fictional VERDA
