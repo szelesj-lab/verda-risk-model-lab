@@ -88,16 +88,21 @@ assumes 0.2. The Validation tab flags `shift_handover_pressure` as **CHECK MODEL
 consistent, which is itself a lesson: rare events (unsafe release, probe fault) cannot
 be validated with 200 batches.
 
-## Reference values (basic VERDA model, `models/verda.json`)
+## Reference values (default model, `models/verda_qc_fatigue.json`)
 
 | Query | Value |
 | --- | --- |
-| FTA top event | 0.0019 per batch (about 1 in 527) |
-| Largest cut set | B6 . B8, 26 % of top event |
-| BN top event | 0.0020 |
-| BN, Wi-Fi down: sanitation skipped | 0.032 (baseline 0.0092) |
-| BN, Wi-Fi down: unsafe release | 0.0049 |
-| BN, Wi-Fi down + paper fallback | 0.0025 |
+| FTA top event | 0.0029 per batch (about 1 in 344) |
+| Largest cut set | B6 . B8, 17 % of top event |
+| BN top event (unsafe release) | 0.0030 |
+| BN, QC fatigue / unnecessary hold | 0.16 / 0.021 |
+| BN, Wi-Fi down: sanitation skipped | 0.037 (baseline 0.011) |
+| BN, Wi-Fi down: unsafe release | 0.0075 |
+| BN, Wi-Fi down + paper fallback | 0.0037 |
+| BN, QC overload: unsafe release / QC fatigue / test misses | 0.0037 / 0.50 / 0.060 |
+
+The reference values of the basic model (`models/verda.json`, Labs 1–6) are checked in
+`tests/test_verda_model.py`.
 
 ## Final assignment model
 
