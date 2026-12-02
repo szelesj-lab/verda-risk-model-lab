@@ -2,7 +2,7 @@
 
 *(prototype: VERDA Risk Model Teaching Lab)*
 
-**Version:** 1.3.0
+**Version:** 1.3.1
 
 **Developer:** József Szeles, Department of System Engineering, University of Pannonia
 

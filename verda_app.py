@@ -32,7 +32,7 @@ import generate_data
 import verda_theme as th
 from verda_diagrams import FaultTreeDiagram, BayesDiagram, FTA_SHORT, BN_SHORT
 
-APP_VERSION = "1.3.0"
+APP_VERSION = "1.3.1"
 APP_SHORT = "HURRA"
 APP_TITLE = "HURRA – Human-centric Understanding of Risk and Resilience in Action"
 DEVELOPER = "József Szeles"
