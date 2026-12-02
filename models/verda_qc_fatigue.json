@@ -1,0 +1,982 @@
+{
+ "format": "verda-risk-model",
+ "version": 1,
+ "meta": {
+  "name": "VERDA production cell - QC workload and fatigue extension",
+  "description": "Fictional small-batch skincare production cell (20 kg face-cream batches). Hazard: a microbially contaminated batch is released to customers. Extension: QC overload, QC fatigue, operator fatigue, inspection false negatives and false positives (unnecessary holds).",
+  "author": "József Szeles, Department of System Engineering, University of Pannonia",
+  "unit": "per batch",
+  "items": "batches",
+  "notes": "Model file for HURRA (Human-centric Understanding of Risk and Resilience in Action). All probabilities are illustrative teaching values. QC overload, QC and operator fatigue and the false-positive / false-negative rates are teaching assumptions, not measured data. Positive = contamination detected; H0 = the batch conforms. Fatigue doubles the affected operator error probabilities (teaching assumption). Supervision: Bart Gladysz (Warsaw University of Technology), within the framework of the ENGAGE 5.0 Erasmus+ project (Enhancing Human-Centric Engineering Skills in Learning Factories for Industry 5.0), funded under grant no. 2025-1-IT02-KA220-HED-000353612. https://www.engage5-0.com",
+  "acknowledgement": "Supervision: Bart Gladysz (Warsaw University of Technology), within the framework of the ENGAGE 5.0 Erasmus+ project (Enhancing Human-Centric Engineering Skills in Learning Factories for Industry 5.0), funded under grant no. 2025-1-IT02-KA220-HED-000353612. https://www.engage5-0.com",
+  "software": "HURRA – Human-centric Understanding of Risk and Resilience in Action"
+ },
+ "fault_tree": {
+  "top": "TOP",
+  "events": [
+   {
+    "id": "B1",
+    "label": "Under-weighed",
+    "description": "Preservative under-weighed",
+    "layer": "Human",
+    "p": 0.005
+   },
+   {
+    "id": "B2",
+    "label": "Material swapped",
+    "description": "Raw material swapped at weighing",
+    "layer": "Human",
+    "p": 0.002
+   },
+   {
+    "id": "B3",
+    "label": "Probe reads low",
+    "description": "Temperature probe reads low",
+    "layer": "Technology",
+    "p": 0.01
+   },
+   {
+    "id": "B4",
+    "label": "No cross-check",
+    "description": "Operator does not cross-check temperature",
+    "layer": "Human",
+    "p": 0.3
+   },
+   {
+    "id": "B5",
+    "label": "pH not corrected",
+    "description": "pH outside 5.0-5.5 not corrected",
+    "layer": "Process",
+    "p": 0.004
+   },
+   {
+    "id": "B6",
+    "label": "Sanitation skipped",
+    "description": "Nozzle sanitation skipped at shift handover",
+    "layer": "Organisation",
+    "p": 0.01
+   },
+   {
+    "id": "B7",
+    "label": "Sanitiser bad",
+    "description": "Sanitiser expired or ineffective",
+    "layer": "Process",
+    "p": 0.002
+   },
+   {
+    "id": "B8",
+    "label": "Bad sample",
+    "description": "QC sample not representative",
+    "layer": "Process",
+    "p": 0.05
+   },
+   {
+    "id": "B9",
+    "label": "Released early",
+    "description": "Batch released before micro result",
+    "layer": "Organisation",
+    "p": 0.02
+   },
+   {
+    "id": "B10",
+    "label": "False pass",
+    "description": "False 'pass' in electronic batch record",
+    "layer": "Data",
+    "p": 0.005
+   },
+   {
+    "id": "B11",
+    "label": "Test misses",
+    "description": "Micro test misses contamination in a representative sample (normal fatigue)",
+    "layer": "Human",
+    "p": 0.02
+   },
+   {
+    "id": "B12",
+    "label": "QC fatigued",
+    "description": "QC technician works with elevated fatigue (from QC overload)",
+    "layer": "Organisation",
+    "p": 0.16
+   },
+   {
+    "id": "B13",
+    "label": "Extra miss if tired",
+    "description": "Additional misses when the QC technician is fatigued",
+    "layer": "Human",
+    "p": 0.082
+   },
+   {
+    "id": "B14",
+    "label": "Operator tired",
+    "description": "Production operator works with elevated fatigue (long shifts, peak season)",
+    "layer": "Organisation",
+    "p": 0.15
+   },
+   {
+    "id": "B15",
+    "label": "Tired weighing slip",
+    "description": "Additional weighing error when the operator is fatigued",
+    "layer": "Human",
+    "p": 0.005
+   },
+   {
+    "id": "B16",
+    "label": "Tired: no sanitation",
+    "description": "Additional skipped sanitation when the operator is fatigued",
+    "layer": "Human",
+    "p": 0.01
+   }
+  ],
+  "gates": [
+   {
+    "id": "TOP",
+    "label": "Unsafe release",
+    "description": "Unsafe batch released",
+    "type": "AND",
+    "inputs": [
+     "CONTAM",
+     "QCFAIL"
+    ]
+   },
+   {
+    "id": "CONTAM",
+    "label": "Contamination",
+    "description": "Contamination occurs",
+    "type": "OR",
+    "inputs": [
+     "PRES",
+     "NOZZLE"
+    ]
+   },
+   {
+    "id": "QCFAIL",
+    "label": "QC fails to detect",
+    "description": "QC fails to detect",
+    "type": "OR",
+    "inputs": [
+     "B8",
+     "MISS",
+     "B9",
+     "B10"
+    ]
+   },
+   {
+    "id": "PRES",
+    "label": "Poor preservation",
+    "description": "Inadequate preservation",
+    "type": "OR",
+    "inputs": [
+     "B1",
+     "B2",
+     "HOT",
+     "B5",
+     "TIREDW"
+    ]
+   },
+   {
+    "id": "HOT",
+    "label": "Added above 40 C",
+    "description": "Preservative added above 40 C",
+    "type": "AND",
+    "inputs": [
+     "B3",
+     "B4"
+    ]
+   },
+   {
+    "id": "NOZZLE",
+    "label": "Nozzle contam.",
+    "description": "Nozzle contamination",
+    "type": "OR",
+    "inputs": [
+     "B6",
+     "B7",
+     "TIREDS"
+    ]
+   },
+   {
+    "id": "MISS",
+    "label": "Inspection false neg.",
+    "description": "Inspection false negative: contaminated batch passes the test",
+    "type": "OR",
+    "inputs": [
+     "B11",
+     "FATMISS"
+    ]
+   },
+   {
+    "id": "FATMISS",
+    "label": "Fatigue-related miss",
+    "description": "Fatigue-related miss",
+    "type": "AND",
+    "inputs": [
+     "B12",
+     "B13"
+    ]
+   },
+   {
+    "id": "TIREDW",
+    "label": "Tired weighing",
+    "description": "Fatigue-related weighing error",
+    "type": "AND",
+    "inputs": [
+     "B14",
+     "B15"
+    ]
+   },
+   {
+    "id": "TIREDS",
+    "label": "Tired sanitation",
+    "description": "Fatigue-related skipped sanitation",
+    "type": "AND",
+    "inputs": [
+     "B14",
+     "B16"
+    ]
+   }
+  ]
+ },
+ "bayesian_network": {
+  "query": "U",
+  "compare": [
+   "U",
+   "H"
+  ],
+  "evidence_panel": [
+   "TP",
+   "DI",
+   "OF",
+   "QO",
+   "QF",
+   "PF",
+   "SS",
+   "RB",
+   "B8",
+   "B10",
+   "C",
+   "U",
+   "H"
+  ],
+  "nodes": [
+   {
+    "id": "TP",
+    "label": "Time pressure",
+    "description": "Handover time pressure",
+    "kind": "chance",
+    "parents": [],
+    "cpt": [
+     {
+      "when": {},
+      "p": 0.2,
+      "param": "P_TP"
+     }
+    ],
+    "layout": [
+     0.62,
+     0
+    ]
+   },
+   {
+    "id": "DI",
+    "label": "Instructions down",
+    "description": "Instructions down (Wi-Fi)",
+    "kind": "chance",
+    "parents": [],
+    "cpt": [
+     {
+      "when": {},
+      "p": 0.05,
+      "param": "P_DI_DOWN"
+     }
+    ],
+    "layout": [
+     0.33,
+     0
+    ]
+   },
+   {
+    "id": "PF",
+    "label": "Probe fault",
+    "description": "Probe fault (B3)",
+    "kind": "chance",
+    "parents": [],
+    "cpt": [
+     {
+      "when": {},
+      "p": 0.01,
+      "param": "P_PF"
+     }
+    ],
+    "layout": [
+     0.225,
+     0
+    ]
+   },
+   {
+    "id": "B1",
+    "label": "Under-weighed",
+    "description": "Preservative under-weighed",
+    "kind": "chance",
+    "parents": [
+     "DI",
+     "OF"
+    ],
+    "cpt": [
+     {
+      "when": {
+       "DI": false,
+       "OF": false
+      },
+      "p": 0.005,
+      "param": "B1_ok"
+     },
+     {
+      "when": {
+       "DI": true,
+       "OF": false
+      },
+      "p": 0.015,
+      "param": "B1_down"
+     },
+     {
+      "when": {
+       "DI": false,
+       "OF": true
+      },
+      "p": 0.01,
+      "param": "B1_ok_tired"
+     },
+     {
+      "when": {
+       "DI": true,
+       "OF": true
+      },
+      "p": 0.03,
+      "param": "B1_down_tired"
+     }
+    ],
+    "layout": [
+     0.04,
+     1
+    ]
+   },
+   {
+    "id": "B2",
+    "label": "Material swap",
+    "description": "Raw material swapped",
+    "kind": "chance",
+    "parents": [
+     "DI"
+    ],
+    "cpt": [
+     {
+      "when": {
+       "DI": false
+      },
+      "p": 0.002,
+      "param": "B2_ok"
+     },
+     {
+      "when": {
+       "DI": true
+      },
+      "p": 0.006,
+      "param": "B2_down"
+     }
+    ],
+    "layout": [
+     0.13,
+     1
+    ]
+   },
+   {
+    "id": "B4",
+    "label": "No cross-check",
+    "description": "No manual cross-check",
+    "kind": "chance",
+    "parents": [],
+    "cpt": [
+     {
+      "when": {},
+      "p": 0.3,
+      "param": "B4"
+     }
+    ],
+    "layout": [
+     0.23,
+     1
+    ]
+   },
+   {
+    "id": "HOT",
+    "label": "Added hot",
+    "description": "Added above 40 C",
+    "kind": "logic",
+    "gate": "AND",
+    "parents": [
+     "PF",
+     "B4"
+    ],
+    "layout": [
+     0.2,
+     2
+    ]
+   },
+   {
+    "id": "B5",
+    "label": "pH not fixed",
+    "description": "pH not corrected",
+    "kind": "chance",
+    "parents": [],
+    "cpt": [
+     {
+      "when": {},
+      "p": 0.004,
+      "param": "B5"
+     }
+    ],
+    "layout": [
+     0.33,
+     1
+    ]
+   },
+   {
+    "id": "PRES",
+    "label": "Poor preservation",
+    "description": "Inadequate preservation",
+    "kind": "logic",
+    "gate": "OR",
+    "parents": [
+     "B1",
+     "B2",
+     "HOT",
+     "B5"
+    ],
+    "layout": [
+     0.2,
+     3
+    ]
+   },
+   {
+    "id": "SS",
+    "label": "Sanitation skipped",
+    "description": "Sanitation skipped (B6)",
+    "kind": "chance",
+    "parents": [
+     "TP",
+     "DI",
+     "OF"
+    ],
+    "cpt": [
+     {
+      "when": {
+       "TP": false,
+       "DI": false,
+       "OF": false
+      },
+      "p": 0.005,
+      "param": "SS_00"
+     },
+     {
+      "when": {
+       "TP": false,
+       "DI": true,
+       "OF": false
+      },
+      "p": 0.02,
+      "param": "SS_01"
+     },
+     {
+      "when": {
+       "TP": true,
+       "DI": false,
+       "OF": false
+      },
+      "p": 0.02,
+      "param": "SS_10"
+     },
+     {
+      "when": {
+       "TP": true,
+       "DI": true,
+       "OF": false
+      },
+      "p": 0.08,
+      "param": "SS_11"
+     },
+     {
+      "when": {
+       "TP": false,
+       "DI": false,
+       "OF": true
+      },
+      "p": 0.01,
+      "param": "SS_00_tired"
+     },
+     {
+      "when": {
+       "TP": false,
+       "DI": true,
+       "OF": true
+      },
+      "p": 0.04,
+      "param": "SS_01_tired"
+     },
+     {
+      "when": {
+       "TP": true,
+       "DI": false,
+       "OF": true
+      },
+      "p": 0.04,
+      "param": "SS_10_tired"
+     },
+     {
+      "when": {
+       "TP": true,
+       "DI": true,
+       "OF": true
+      },
+      "p": 0.16,
+      "param": "SS_11_tired"
+     }
+    ],
+    "layout": [
+     0.45,
+     1
+    ]
+   },
+   {
+    "id": "B7",
+    "label": "Sanitiser bad",
+    "description": "Sanitiser ineffective",
+    "kind": "chance",
+    "parents": [],
+    "cpt": [
+     {
+      "when": {},
+      "p": 0.002,
+      "param": "B7"
+     }
+    ],
+    "layout": [
+     0.55,
+     1
+    ]
+   },
+   {
+    "id": "NOZZLE",
+    "label": "Nozzle contam.",
+    "description": "Nozzle contamination",
+    "kind": "logic",
+    "gate": "OR",
+    "parents": [
+     "SS",
+     "B7"
+    ],
+    "layout": [
+     0.5,
+     3
+    ]
+   },
+   {
+    "id": "C",
+    "label": "Contamination",
+    "description": "Contamination",
+    "kind": "logic",
+    "gate": "OR",
+    "parents": [
+     "PRES",
+     "NOZZLE"
+    ],
+    "layout": [
+     0.38,
+     4
+    ]
+   },
+   {
+    "id": "RB",
+    "label": "Released early",
+    "description": "Released before result (B9)",
+    "kind": "chance",
+    "parents": [
+     "TP"
+    ],
+    "cpt": [
+     {
+      "when": {
+       "TP": false
+      },
+      "p": 0.01,
+      "param": "RB_0"
+     },
+     {
+      "when": {
+       "TP": true
+      },
+      "p": 0.06,
+      "param": "RB_1"
+     }
+    ],
+    "layout": [
+     0.65,
+     1
+    ]
+   },
+   {
+    "id": "B8",
+    "label": "Bad sample",
+    "description": "Sample not representative",
+    "kind": "chance",
+    "parents": [],
+    "cpt": [
+     {
+      "when": {},
+      "p": 0.05,
+      "param": "B8"
+     }
+    ],
+    "layout": [
+     0.74,
+     1
+    ]
+   },
+   {
+    "id": "B10",
+    "label": "False pass",
+    "description": "False pass recorded",
+    "kind": "chance",
+    "parents": [],
+    "cpt": [
+     {
+      "when": {},
+      "p": 0.005,
+      "param": "B10"
+     }
+    ],
+    "layout": [
+     0.83,
+     1
+    ]
+   },
+   {
+    "id": "QM",
+    "label": "QC misses it",
+    "description": "QC misses it",
+    "kind": "logic",
+    "gate": "OR",
+    "parents": [
+     "RB",
+     "B8",
+     "FN",
+     "B10"
+    ],
+    "layout": [
+     0.78,
+     3
+    ]
+   },
+   {
+    "id": "U",
+    "label": "Unsafe release",
+    "description": "Unsafe batch released",
+    "kind": "logic",
+    "gate": "AND",
+    "parents": [
+     "C",
+     "QM"
+    ],
+    "layout": [
+     0.6,
+     5
+    ]
+   },
+   {
+    "id": "QO",
+    "label": "QC overload",
+    "description": "QC workload exceeds capacity (QC overload)",
+    "kind": "chance",
+    "parents": [],
+    "cpt": [
+     {
+      "when": {},
+      "p": 0.15,
+      "param": "P_QO"
+     }
+    ],
+    "layout": [
+     0.92,
+     0
+    ]
+   },
+   {
+    "id": "QF",
+    "label": "QC fatigue",
+    "description": "QC technician fatigue elevated",
+    "kind": "chance",
+    "parents": [
+     "QO"
+    ],
+    "cpt": [
+     {
+      "when": {
+       "QO": false
+      },
+      "p": 0.1,
+      "param": "QF_0"
+     },
+     {
+      "when": {
+       "QO": true
+      },
+      "p": 0.5,
+      "param": "QF_1"
+     }
+    ],
+    "layout": [
+     0.94,
+     1
+    ]
+   },
+   {
+    "id": "FN",
+    "label": "Test misses",
+    "description": "Inspection false negative: P(test passes | batch contaminated, sample representative)",
+    "kind": "chance",
+    "parents": [
+     "QF"
+    ],
+    "cpt": [
+     {
+      "when": {
+       "QF": false
+      },
+      "p": 0.02,
+      "param": "FN_0"
+     },
+     {
+      "when": {
+       "QF": true
+      },
+      "p": 0.1,
+      "param": "FN_1"
+     }
+    ],
+    "layout": [
+     0.86,
+     2
+    ]
+   },
+   {
+    "id": "FP",
+    "label": "Test flags OK batch",
+    "description": "Inspection false positive: P(test flags | batch conforms)",
+    "kind": "chance",
+    "parents": [
+     "QF"
+    ],
+    "cpt": [
+     {
+      "when": {
+       "QF": false
+      },
+      "p": 0.02,
+      "param": "FP_0"
+     },
+     {
+      "when": {
+       "QF": true
+      },
+      "p": 0.03,
+      "param": "FP_1"
+     }
+    ],
+    "layout": [
+     0.96,
+     2
+    ]
+   },
+   {
+    "id": "H",
+    "label": "Unnecessary hold",
+    "description": "Unnecessary hold / reinspection of a conforming batch (false positive)",
+    "kind": "chance",
+    "parents": [
+     "C",
+     "FP"
+    ],
+    "cpt": [
+     {
+      "when": {
+       "C": false,
+       "FP": false
+      },
+      "p": 0.0,
+      "param": "H_fixed_ok_noflag"
+     },
+     {
+      "when": {
+       "C": false,
+       "FP": true
+      },
+      "p": 1.0,
+      "param": "H_fixed_ok_flag"
+     },
+     {
+      "when": {
+       "C": true,
+       "FP": false
+      },
+      "p": 0.0,
+      "param": "H_fixed_contam_noflag"
+     },
+     {
+      "when": {
+       "C": true,
+       "FP": true
+      },
+      "p": 0.0,
+      "param": "H_fixed_contam_flag"
+     }
+    ],
+    "layout": [
+     0.88,
+     5
+    ]
+   },
+   {
+    "id": "OF",
+    "label": "Operator fatigue",
+    "description": "Production operator fatigue elevated (long shifts, peak season)",
+    "kind": "chance",
+    "parents": [],
+    "cpt": [
+     {
+      "when": {},
+      "p": 0.15,
+      "param": "P_OF"
+     }
+    ],
+    "layout": [
+     0.06,
+     0
+    ]
+   }
+  ],
+  "options": [
+   {
+    "id": "second_probe",
+    "label": "Second temperature probe",
+    "kind": "measure",
+    "changes": [
+     {
+      "param": "P_PF",
+      "op": "scale",
+      "factor": 0.05
+     }
+    ]
+   },
+   {
+    "id": "paper_fallback",
+    "label": "Paper fallback for work instructions",
+    "kind": "measure",
+    "changes": [
+     {
+      "param": "B1_down",
+      "op": "relative",
+      "from": "B1_ok",
+      "factor": 1.5
+     },
+     {
+      "param": "B2_down",
+      "op": "relative",
+      "from": "B2_ok",
+      "factor": 1.5
+     },
+     {
+      "param": "SS_01",
+      "op": "relative",
+      "from": "SS_00",
+      "factor": 1.5
+     },
+     {
+      "param": "SS_11",
+      "op": "relative",
+      "from": "SS_10",
+      "factor": 1.5
+     },
+     {
+      "param": "B1_down_tired",
+      "op": "relative",
+      "from": "B1_ok_tired",
+      "factor": 1.5
+     },
+     {
+      "param": "SS_01_tired",
+      "op": "relative",
+      "from": "SS_00_tired",
+      "factor": 1.5
+     },
+     {
+      "param": "SS_11_tired",
+      "op": "relative",
+      "from": "SS_10_tired",
+      "factor": 1.5
+     }
+    ]
+   },
+   {
+    "id": "cyber_incident",
+    "label": "Cyber incident (B10 x10)",
+    "kind": "threat",
+    "changes": [
+     {
+      "param": "B10",
+      "op": "scale",
+      "factor": 10
+     }
+    ]
+   }
+  ]
+ },
+ "validation": {
+  "columns": [
+   {
+    "column": "shift_handover_pressure",
+    "node": "TP"
+   },
+   {
+    "column": "wifi_down",
+    "node": "DI"
+   },
+   {
+    "column": "probe_fault",
+    "node": "PF"
+   },
+   {
+    "column": "sanitation_skipped",
+    "node": "SS"
+   },
+   {
+    "column": "released_before_result",
+    "node": "RB"
+   },
+   {
+    "column": "contaminated",
+    "node": "C"
+   },
+   {
+    "column": "unsafe_release",
+    "node": "U"
+   }
+  ]
+ },
+ "sample_data": {
+  "n": 200,
+  "seed": 2026,
+  "overrides": {
+   "P_TP": 0.35
+  },
+  "note": "The sample records come from a cell with more handover time pressure than the model assumes (planted finding for the validation exercise)."
+ }
+}

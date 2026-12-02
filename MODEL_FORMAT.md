@@ -1,4 +1,4 @@
-# VERDA Risk Model Lab - model file format
+# HURRA (Human-centric Understanding of Risk and Resilience in Action) - model file format
 
 **Developer:** József Szeles, Department of System Engineering, University of Pannonia
 

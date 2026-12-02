@@ -1,5 +1,5 @@
 """
-Graphical views for the VERDA Risk Model Lab.
+Graphical views for HURRA (Human-centric Understanding of Risk and Resilience in Action).
 
 Developer: József Szeles, Department of System Engineering, University of Pannonia
 

@@ -1,5 +1,5 @@
 """
-Visual theme for the VERDA Risk Model Lab.
+Visual theme for HURRA (Human-centric Understanding of Risk and Resilience in Action).
 
 Developer: József Szeles, Department of System Engineering, University of Pannonia
 

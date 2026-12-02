@@ -1,5 +1,5 @@
 """
-VERDA Risk Model Lab - desktop interface.
+HURRA (Human-centric Understanding of Risk and Resilience in Action) - desktop interface.
 
 Developer: József Szeles, Department of System Engineering, University of Pannonia
 
@@ -32,9 +32,11 @@ import generate_data
 import verda_theme as th
 from verda_diagrams import FaultTreeDiagram, BayesDiagram, FTA_SHORT, BN_SHORT
 
-APP_TITLE = "VERDA Risk Model Lab"
+APP_TITLE = "HURRA – Human-centric Understanding of Risk and Resilience in Action"
 DEVELOPER = "József Szeles"
 AFFILIATION = "Department of System Engineering, University of Pannonia"
+SUPERVISION = ("Supervision: Bart Gladysz (Warsaw University of Technology) · ENGAGE 5.0 Erasmus+ project,\n"
+               "grant no. 2025-1-IT02-KA220-HED-000353612 · www.engage5-0.com")
 PAD = 12
 
 
@@ -508,7 +510,7 @@ class App(tk.Tk):
         th.apply(self)
         global PAD
         PAD = th.px(12)
-        bar = th.header(self, APP_TITLE, "", f"Developer: {DEVELOPER}\n{AFFILIATION}")
+        bar = th.header(self, APP_TITLE, "", f"Developer: {DEVELOPER}\n{AFFILIATION}\n{SUPERVISION}")
         bar.pack(fill="x")
         self.subtitle = bar.subtitle
         self.bind_all("<Control-O>", lambda _e: self.open_model())    # Ctrl+Shift+O, instructors only

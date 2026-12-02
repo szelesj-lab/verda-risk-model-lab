@@ -1,6 +1,10 @@
-# VERDA Risk Model Teaching Lab
+# HURRA – Human-centric Understanding of Risk and Resilience in Action
+
+*(formerly: VERDA Risk Model Teaching Lab)*
 
 **Developer:** József Szeles, Department of System Engineering, University of Pannonia
+
+**Supervision:** Bart Gladysz (Warsaw University of Technology), within the framework of the ENGAGE 5.0 Erasmus+ project (Enhancing Human-Centric Engineering Skills in Learning Factories for Industry 5.0), funded under grant no. 2025-1-IT02-KA220-HED-000353612. https://www.engage5-0.com
 
 Teaching software for the course *Risk and Resilience Modelling of Socio-Technical
 Manufacturing Systems*. Students work with a ready model of the fictional VERDA
@@ -27,7 +31,7 @@ name. See [MODEL_FORMAT.md](MODEL_FORMAT.md).
 | `verda_theme.py` | Visual theme: colours, fonts, cards (standard library only). |
 | `generate_data.py` | Creates fictional batch records for the validation exercise. |
 | `verda_batch_records.csv` | 200 sample batch records (seed 2026). |
-| `build_exe.bat` | Builds `VERDA_Risk_Lab.exe` on Windows with PyInstaller (the VERDA model is built in). |
+| `build_exe.bat` | Builds `HURRA.exe` on Windows with PyInstaller (the VERDA model is built in). |
 | `tests/` | Unit tests (`python -m unittest discover -s tests`). |
 
 ## Run
@@ -43,9 +47,9 @@ python generate_data.py out.csv --model models/pump_station.json
 ## Build the .exe (Windows)
 
 Install Python 3.10+ from python.org, then double-click `build_exe.bat`.
-The result is `dist\VERDA_Risk_Lab.exe` (single file, no Python needed on student PCs).
+The result is `dist\HURRA.exe` (single file, no Python needed on student PCs).
 Copy the `models` folder next to the .exe so the other models are at hand with Ctrl+Shift+O,
-or start it as `VERDA_Risk_Lab.exe models\pump_station.json`.
+or start it as `HURRA.exe models\pump_station.json`.
 
 ## The four tabs
 
