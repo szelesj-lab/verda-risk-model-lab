@@ -15,8 +15,9 @@ Manufacturing Systems*. Students work with a ready model of the fictional VERDA
 skincare production cell: a fault tree and a Bayesian network built on the same logic.
 All probabilities are illustrative values per batch.
 
-The system is described in a **model file** (`models/*.json`). VERDA is the bundled
-default. Students can **export** their current values (*Export model…* on tab 3, or
+The system is described in a **model file** (`models/*.json`). Since version 1.3.0 the default
+model is the VERDA cell with QC workload and fatigue (`models/verda_qc_fatigue.json`); the basic
+VERDA model of Labs 1–6 is `models/verda.json` (open it with Ctrl+Shift+O). Students can **export** their current values (*Export model…* on tab 3, or
 Ctrl+E) to a model file, e.g. to hand it in. Opening another model is deliberately not on
 screen (instructor function): press **Ctrl+Shift+O**, or start the program with the file
 name. See [MODEL_FORMAT.md](MODEL_FORMAT.md).
@@ -26,7 +27,8 @@ name. See [MODEL_FORMAT.md](MODEL_FORMAT.md).
 | File | Purpose |
 | --- | --- |
 | `verda_model.py` | The engine: loads and checks model files; fault tree (exact, also with repeated events and k-out-of-n gates), cut sets, importance, sensitivity, Bayesian network (exact inference), validation. Standard library only. |
-| `models/verda.json` | The VERDA model (default). |
+| `models/verda_qc_fatigue.json` | The VERDA model with QC overload, QC and operator fatigue, inspection false negatives / false positives (default since 1.3.0). |
+| `models/verda.json` | The basic VERDA model (Labs 1–6). |
 | `models/verda_consultant.json` | VERDA with three planted errors (final assignment). |
 | `models/pump_station.json` | Small second example: 2-out-of-3 gate, repeated event, automatic layout. |
 | `MODEL_FORMAT.md` | How to write a model file. |
@@ -86,7 +88,7 @@ assumes 0.2. The Validation tab flags `shift_handover_pressure` as **CHECK MODEL
 consistent, which is itself a lesson: rare events (unsafe release, probe fault) cannot
 be validated with 200 batches.
 
-## Reference values (defaults)
+## Reference values (basic VERDA model, `models/verda.json`)
 
 | Query | Value |
 | --- | --- |

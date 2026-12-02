@@ -39,7 +39,8 @@ def resource_path(*parts):
     return os.path.join(base, *parts)
 
 
-DEFAULT_MODEL_PATH = resource_path("models", "verda.json")
+BASIC_MODEL_PATH = resource_path("models", "verda.json")             # basic VERDA model (Labs 1-6)
+DEFAULT_MODEL_PATH = resource_path("models", "verda_qc_fatigue.json")  # default since 1.3.0: QC workload and fatigue
 
 
 class ModelError(ValueError):

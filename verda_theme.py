@@ -183,18 +183,22 @@ def apply(root):
     return s
 
 
-def header(root, title, subtitle, right_text):
-    """Dark app header above the tab bar."""
-    bar = tk.Frame(root, bg=HEADER, padx=px(16), pady=px(7))
+def header(root, title, subtitle, right_text, on_about=None):
+    """Compact dark app header (one line) above the tab bar."""
+    bar = tk.Frame(root, bg=HEADER, padx=px(12), pady=px(3))
     k = S
-    logo = tk.Canvas(bar, width=px(24), height=px(24), bg=HEADER, highlightthickness=0)
-    round_rect(logo, 1, 1, 23 * k, 23 * k, r=6 * k, fill=ACCENT, outline="")
-    logo.create_polygon(12 * k, 6 * k, 18 * k, 12 * k, 12 * k, 18 * k, 6 * k, 12 * k,
+    logo = tk.Canvas(bar, width=px(18), height=px(18), bg=HEADER, highlightthickness=0)
+    round_rect(logo, 1, 1, 17 * k, 17 * k, r=4 * k, fill=ACCENT, outline="")
+    logo.create_polygon(9 * k, 4 * k, 14 * k, 9 * k, 9 * k, 14 * k, 4 * k, 9 * k,
                         fill="#ffffff", outline="")
-    logo.pack(side="left", padx=(0, px(10)))
+    logo.pack(side="left", padx=(0, px(8)))
     tk.Label(bar, text=title, bg=HEADER, fg=HEADER_TEXT, font=F_APP).pack(side="left")
     bar.subtitle = tk.Label(bar, text=subtitle, bg=HEADER, fg=HEADER_MUTED, font=F_BASE)
     bar.subtitle.pack(side="left", padx=(px(14), 0))
+    if on_about is not None:
+        about = tk.Label(bar, text="About", bg=HEADER, fg=HEADER_TEXT, font=F_SMALL, cursor="hand2")
+        about.pack(side="right", padx=(px(10), 0))
+        about.bind("<Button-1>", lambda _e: on_about())
     tk.Label(bar, text=right_text, bg=HEADER, fg=HEADER_MUTED, font=F_SMALL,
              justify="right").pack(side="right")
     return bar

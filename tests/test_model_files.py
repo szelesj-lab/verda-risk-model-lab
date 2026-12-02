@@ -62,7 +62,7 @@ def brute_force_top(p):
 
 class ModelFileTest(unittest.TestCase):
     def tearDown(self):
-        vm.load_model()                       # leave the VERDA model active
+        vm.load_model(vm.BASIC_MODEL_PATH)    # leave the basic VERDA model active
 
     def test_bundled_models_are_valid(self):
         for name in os.listdir(MODELS):
@@ -71,7 +71,10 @@ class ModelFileTest(unittest.TestCase):
                     self.assertEqual(vm.check_model(read(os.path.join(MODELS, name))), [])
 
     def test_default_model_is_verda(self):
-        self.assertEqual(os.path.abspath(vm.DEFAULT_MODEL_PATH), os.path.abspath(VERDA))
+        self.assertEqual(os.path.abspath(vm.DEFAULT_MODEL_PATH),
+                         os.path.abspath(os.path.join(MODELS, "verda_qc_fatigue.json")))
+        self.assertEqual(os.path.abspath(vm.BASIC_MODEL_PATH), os.path.abspath(VERDA))
+        vm.load_model()
         self.assertEqual(vm.TOP, "TOP")
         self.assertEqual(vm.QUERY, "U")
 
@@ -111,7 +114,7 @@ class GenericEngineTest(unittest.TestCase):
         vm.load_model(PUMP)
 
     def tearDown(self):
-        vm.load_model()
+        vm.load_model(vm.BASIC_MODEL_PATH)
 
     def test_repeated_event_is_exact(self):
         p = vm.default_fta_probabilities()

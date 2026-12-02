@@ -29,6 +29,13 @@ sys.path.insert(0, ROOT)
 import verda_model as vm          # noqa: E402
 import generate_data              # noqa: E402
 
+# The reference values below belong to the basic VERDA model (models/verda.json).
+vm.load_model(vm.BASIC_MODEL_PATH)
+
+
+def setUpModule():
+    vm.load_model(vm.BASIC_MODEL_PATH)
+
 DEFAULT_FTA = vm.default_fta_probabilities()
 DEFAULT_BN = vm.DEFAULT_BN_PARAMS
 SAMPLE_CSV = os.path.join(ROOT, "verda_batch_records.csv")

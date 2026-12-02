@@ -33,6 +33,7 @@ import verda_theme as th
 from verda_diagrams import FaultTreeDiagram, BayesDiagram, FTA_SHORT, BN_SHORT
 
 APP_VERSION = "1.3.0"
+APP_SHORT = "HURRA"
 APP_TITLE = "HURRA – Human-centric Understanding of Risk and Resilience in Action"
 DEVELOPER = "József Szeles"
 AFFILIATION = "Department of System Engineering, University of Pannonia"
@@ -512,7 +513,10 @@ class App(tk.Tk):
         th.apply(self)
         global PAD
         PAD = th.px(12)
-        bar = th.header(self, APP_TITLE, "", f"Version {APP_VERSION} · Developer: {DEVELOPER}\n{AFFILIATION}\n{SUPERVISION}\n{FUNDING}")
+        bar = th.header(self, APP_SHORT, "",
+                        f"v{APP_VERSION} · {DEVELOPER}, University of Pannonia · ENGAGE 5.0 Erasmus+ · "
+                        f"Visegrad Fellowship No. 62610265",
+                        on_about=self.show_about)
         bar.pack(fill="x")
         self.subtitle = bar.subtitle
         self.bind_all("<Control-O>", lambda _e: self.open_model())    # Ctrl+Shift+O, instructors only
@@ -522,6 +526,14 @@ class App(tk.Tk):
         self.geometry(f"{th.px(1500)}x{th.px(920)}")
         self.minsize(th.px(1000), th.px(600))
         self.maximize()
+
+    def show_about(self):
+        messagebox.showinfo(
+            f"About {APP_SHORT}",
+            f"{APP_TITLE}\nVersion {APP_VERSION}\n\n"
+            f"Developer: {DEVELOPER}\n{AFFILIATION}\n\n"
+            f"{SUPERVISION}\n\n{FUNDING}",
+            parent=self)
 
     def build_tabs(self):
         """(Re)create the four tabs for the active model."""
@@ -597,7 +609,7 @@ class App(tk.Tk):
             filetypes=[("Model files", "*.json")])
         if not path:
             return False
-        if os.path.abspath(path) == os.path.abspath(vm.DEFAULT_MODEL_PATH):
+        if os.path.abspath(path) in (os.path.abspath(vm.DEFAULT_MODEL_PATH), os.path.abspath(vm.BASIC_MODEL_PATH)):
             messagebox.showerror(APP_TITLE, "The bundled sample model cannot be overwritten. "
                                  "Choose another file name.", parent=self)
             return False

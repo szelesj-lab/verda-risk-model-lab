@@ -145,7 +145,8 @@
     "type": "OR",
     "inputs": [
      "PRES",
-     "NOZZLE"
+     "NOZZLE",
+     "TIRED"
     ]
    },
    {
@@ -169,8 +170,7 @@
      "B1",
      "B2",
      "HOT",
-     "B5",
-     "TIREDW"
+     "B5"
     ]
    },
    {
@@ -190,8 +190,7 @@
     "type": "OR",
     "inputs": [
      "B6",
-     "B7",
-     "TIREDS"
+     "B7"
     ]
    },
    {
@@ -215,22 +214,22 @@
     ]
    },
    {
-    "id": "TIREDW",
-    "label": "Tired weighing",
-    "description": "Fatigue-related weighing error",
+    "id": "TIRED",
+    "label": "Tired operator error",
+    "description": "Fatigue-related operator error (weighing or sanitation)",
     "type": "AND",
     "inputs": [
      "B14",
-     "B15"
+     "TIREDERR"
     ]
    },
    {
-    "id": "TIREDS",
-    "label": "Tired sanitation",
-    "description": "Fatigue-related skipped sanitation",
-    "type": "AND",
+    "id": "TIREDERR",
+    "label": "Slip when tired",
+    "description": "Extra weighing or sanitation error when the operator is fatigued",
+    "type": "OR",
     "inputs": [
-     "B14",
+     "B15",
      "B16"
     ]
    }
@@ -272,7 +271,7 @@
      }
     ],
     "layout": [
-     0.62,
+     0.66,
      0
     ]
    },
@@ -290,7 +289,7 @@
      }
     ],
     "layout": [
-     0.33,
+     0.45,
      0
     ]
    },
@@ -308,7 +307,7 @@
      }
     ],
     "layout": [
-     0.225,
+     0.25,
      0
     ]
    },
@@ -356,7 +355,7 @@
      }
     ],
     "layout": [
-     0.04,
+     0.065,
      1
     ]
    },
@@ -385,7 +384,7 @@
      }
     ],
     "layout": [
-     0.13,
+     0.175,
      1
     ]
    },
@@ -403,7 +402,7 @@
      }
     ],
     "layout": [
-     0.23,
+     0.29,
      1
     ]
    },
@@ -418,7 +417,7 @@
      "B4"
     ],
     "layout": [
-     0.2,
+     0.24,
      2
     ]
    },
@@ -436,7 +435,7 @@
      }
     ],
     "layout": [
-     0.33,
+     0.405,
      1
     ]
    },
@@ -453,7 +452,7 @@
      "B5"
     ],
     "layout": [
-     0.2,
+     0.18,
      3
     ]
    },
@@ -542,7 +541,7 @@
      }
     ],
     "layout": [
-     0.45,
+     0.53,
      1
     ]
    },
@@ -560,7 +559,7 @@
      }
     ],
     "layout": [
-     0.55,
+     0.66,
      1
     ]
    },
@@ -619,8 +618,8 @@
      }
     ],
     "layout": [
-     0.65,
-     1
+     0.56,
+     2
     ]
    },
    {
@@ -637,8 +636,8 @@
      }
     ],
     "layout": [
-     0.74,
-     1
+     0.68,
+     2
     ]
    },
    {
@@ -655,8 +654,8 @@
      }
     ],
     "layout": [
-     0.83,
-     1
+     0.8,
+     2
     ]
    },
    {
@@ -672,8 +671,8 @@
      "B10"
     ],
     "layout": [
-     0.78,
-     3
+     0.74,
+     4
     ]
    },
    {
@@ -687,7 +686,7 @@
      "QM"
     ],
     "layout": [
-     0.6,
+     0.56,
      5
     ]
    },
@@ -734,8 +733,8 @@
      }
     ],
     "layout": [
-     0.94,
-     1
+     0.93,
+     2
     ]
    },
    {
@@ -763,8 +762,8 @@
      }
     ],
     "layout": [
-     0.86,
-     2
+     0.8,
+     3
     ]
    },
    {
@@ -792,8 +791,8 @@
      }
     ],
     "layout": [
-     0.96,
-     2
+     0.94,
+     3
     ]
    },
    {
@@ -840,7 +839,7 @@
      }
     ],
     "layout": [
-     0.88,
+     0.9,
      5
     ]
    },
@@ -858,7 +857,7 @@
      }
     ],
     "layout": [
-     0.06,
+     0.07,
      0
     ]
    }

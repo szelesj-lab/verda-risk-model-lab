@@ -17,7 +17,8 @@ Bundled examples in the `models` folder:
 
 | File | What it shows |
 | --- | --- |
-| `verda.json` | The VERDA production cell used in the course (the default model). |
+| `verda_qc_fatigue.json` | The VERDA cell with QC workload, QC and operator fatigue and both inspection errors (the default model since 1.3.0). |
+| `verda.json` | The basic VERDA production cell (Labs 1–6). |
 | `verda_consultant.json` | VERDA as "delivered by a consultant", with three planted errors for the final assignment. |
 | `pump_station.json` | A small second system with a 2-out-of-3 (VOTE) gate, an event that appears in two branches, and automatic network layout. |
 
